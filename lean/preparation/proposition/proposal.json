@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a $j$-factor representation, with $j\\ge 2$",
+      "id": "arity",
+      "lean_fragment": "2 ≤ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1\\le a_1<\\cdots<a_j=m",
+      "id": "positive-distinct",
+      "lean_fragment": "StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$1\\le a_1<\\cdots<a_j=m$",
+      "id": "maximum",
+      "lean_fragment": "(∀ i : Fin j, i.val + 1 = j → a i = m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\prod_{i=1}^{j}a_i!=y^2$",
+      "id": "integer-square",
+      "lean_fragment": "(∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $D_k$ 为存在 $k$ 项表示、且对所有 $2\\le j<k$ 都不存在 $j$ 项表示的端点集合。",
+      "id": "minimum-three",
+      "lean_fragment": "let isMinimum (k m : ℕ) : Prop :=\n    1 < m ∧ hasRep m k ∧\n      ∀ j : ℕ, 2 ≤ j → j < k → ¬ hasRep m j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D_k(n)=\\lvert D_k\\cap\\{1,\\ldots,n\\}\\rvert$",
+      "id": "prefix",
+      "lean_fragment": "let prefixCount (k n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).filter (isMinimum k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\lim_{n\\to\\infty}D_3(n)/\\sqrt{n}=c$",
+      "id": "positive-limit",
+      "lean_fragment": "exact ∃ c : ℝ, 0 < c ∧\n    ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n → |(prefixCount 3 n : ℝ) / Real.sqrt (n : ℝ) - c| < δ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1931e15a15a4109fa99d5ce12e3bd92eec79d6a5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the minimum-three endpoint set, its inclusive prefix count, and an explicit real epsilon–N limit with a strictly positive coefficient.",
+      "credit": "Paul Erdős and Ronald L. Graham stated the conjecture in 1976. Luca, Saradha and Shorey strengthened its earlier upper bound, and Tao determined the exponent via counts of triples. Fedir Yudin and, independently, Jonathan S. Hartley and Matthew A. Olson proved the asymptotic with a power-saving error.",
+      "motivation": "Count how often a square product ending at m! first becomes possible with three distinct positive-index factorials, and determine whether the count has a positive square-root leading term.",
+      "statement": "Does there exist a real constant $c>0$ such that $\\lim_{n\\to\\infty}D_3(n)/\\sqrt{n}=c$?",
+      "title": "Erdős and Graham’s square-root asymptotic conjecture for endpoints requiring three factorials"
+    },
+    "zh": {
+      "contribution": "固定命题给出最少三项端点集合、含上界的前缀计数，以及系数严格为正的实数极限量词。",
+      "credit": "保罗·埃尔德什与罗纳德·L·格雷厄姆于 1976 年提出猜想。Luca、Saradha 与 Shorey 改进上界，陶哲轩通过三元组计数确定指数。费迪尔·尤金及独立工作的乔纳森·S·哈特利、马修·A·奥尔森得出带幂次节省误差的渐近式。",
+      "motivation": "统计以 m! 为最大阶乘、最少用三项就能得到平方的端点，判断该计数是否有正的平方根主项。",
+      "statement": "是否存在实常数 $c>0$，使得 $\\lim_{n\\to\\infty}D_3(n)/\\sqrt{n}=c$？",
+      "title": "埃尔德什和格雷厄姆关于恰需三个阶乘的端点数的平方根渐近猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-000319-25C3-ErdosGrahamMinimumThreeFactorialsSquareRootAsymptotic",
+  "review_scope": {
+    "boundary_cases": "1 属原刊 D₁，严格递增的至少两项正整数序列无从以 1 为末项。闭区间含计数上界。n=0 由 N≥1 排除。",
+    "correspondence": {
+      "conclusion": "存在实数 c>0，使对每个正实数误差都存在正自然数阈值，此后 D₃(n)/√n 与 c 的差的绝对值小于该误差。",
+      "correspondence": "升序枚举把原刊有限子集变成严格递增序列，反向取其像。D₃ 中 F₁={1} 的差异消失。计数上界从实数换为自然数由取整及平方根比值处理。",
+      "definitions": "印刷第 341 页定义 Fₖ 为最大自变量等于端点、至多 k 个不同正自变量的集合，Dₖ=Fₖ∖Fₖ₋₁。第 342 页按不超过上界的端点数计量。",
+      "hypotheses": "最大项条件写在 Fin j 的最后一项，j≥2 保证末项确实存在。所有自变量在自然数中为正，整数平方根可取绝对值。",
+      "reviewer": "site-review-TKrRvtBvcsMBScjRa1vykSNgyvTJ_2sNNrXGPz1i-h8",
+      "scope": "本候选只评第 346 页的三项渐近猜想。Bloom 374 的其他增长率、第 353 页 Fact 14 以及第 354 页六项正下密度作为边界定位。",
+      "source_statement": "ErGr76 印刷第 346 页 Three factors 末句，PDF 第 10 页。其数学式为 D₃(x)=(c+o(1))x^(1/2)。"
+    },
+    "dependencies": "静态比对 ErGr76、冻结双语原稿和 Target.lean。后续解答用 Yudin v1 §3.1–3.2 以及 Hartley–Olson 固定稿 §7.1–7.2。用固定 Lean 声明及其计数定义核实解答范围。",
+    "domains": "端点、项数、阶乘自变量与计数上界在自然数中，平方根见证可从整数改取自然数。归一计数、常数和误差在实数中。",
+    "nonvacuity": "3!5!6!=720²，直接核对 b!6! 在 1≤b<6 时均非平方。更一般地，n=2b² 且 b≥2 时，2!·(n−1)!·n! 是平方且 n 非平方，Fact 2 排除两项。该族保证任何存在的极限都严格为正。",
+    "preparer": "site-publication-1931e15a15a4109fa99d5ce12e3bd92eec79d6a5",
+    "reviewer": "site-review-TKrRvtBvcsMBScjRa1vykSNgyvTJ_2sNNrXGPz1i-h8",
+    "source_sha256": "e664527d96f73eddf14f515f68e216d7b40e1a0c16750e41741ee7ca299ec454",
+    "target_digest": "0600b919518a4f513e7547cbb3e7ebab4c9cd119606de5c902932016d6d061e3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "On products of factorials, printed p. 346, last sentence of Three factors. Definitions and prefix-count convention on pp. 341–342.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham proved a sublinear bound. Florian Luca, N. Saradha and T. N. Shorey sharpened the upper bound. Terence Tao obtained the exponent up to a vanishing error. Fedir Yudin and, separately, Jonathan S. Hartley and Matthew A. Olson give the asymptotic and an error term.",
+    "revision": "1931e15a15a4109fa99d5ce12e3bd92eec79d6a5",
+    "sha256": "e664527d96f73eddf14f515f68e216d7b40e1a0c16750e41741ee7ca299ec454"
+  },
+  "source_digest": "e664527d96f73eddf14f515f68e216d7b40e1a0c16750e41741ee7ca299ec454",
+  "sources": {
+    "README.md": {
+      "sha256": "e664527d96f73eddf14f515f68e216d7b40e1a0c16750e41741ee7ca299ec454"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  let hasRep (m j : ℕ) : Prop :=\n    2 ≤ j ∧\n      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧\n        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)\n  let isMinimum (k m : ℕ) : Prop :=\n    1 < m ∧ hasRep m k ∧\n      ∀ j : ℕ, 2 ≤ j → j < k → ¬ hasRep m j\n  let prefixCount (k n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).filter (isMinimum k)).card\n  exact ∃ c : ℝ, 0 < c ∧\n    ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n → |(prefixCount 3 n : ℝ) / Real.sqrt (n : ℝ) - c| < δ\n\n)\n",
+    "state": "preparing",
+    "target_digest": "0600b919518a4f513e7547cbb3e7ebab4c9cd119606de5c902932016d6d061e3"
+  },
+  "target_id": "proposition"
+}
