@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0600b919518a4f513e7547cbb3e7ebab4c9cd119606de5c902932016d6d061e3",
-      "source": {
-        "revision": "1931e15a15a4109fa99d5ce12e3bd92eec79d6a5",
-        "path": "README.md",
-        "sha256": "e664527d96f73eddf14f515f68e216d7b40e1a0c16750e41741ee7ca299ec454",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "On products of factorials, printed p. 346, last sentence of Three factors. Definitions and prefix-count convention on pp. 341–342.",
-        "prior_credit": "Erdős and Graham proved a sublinear bound. Florian Luca, N. Saradha and T. N. Shorey sharpened the upper bound. Terence Tao obtained the exponent up to a vanishing error. Fedir Yudin and, separately, Jonathan S. Hartley and Matthew A. Olson give the asymptotic and an error term."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real constant $c>0$ such that $\\lim_{n\\to\\infty}D_3(n)/\\sqrt{n}=c$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什和格雷厄姆关于恰需三个阶乘的端点数的平方根渐近猜想",
           "value": "该渐近式确定了完全平方数之后第一个非平凡阶乘表示类的主尺度。形式化证明需要控制所有端点表示，并对不同端点计数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "1 属原刊 D₁，严格递增的至少两项正整数序列无从以 1 为末项。闭区间含计数上界。n=0 由 N≥1 排除。",
+        "correspondence": {
+          "conclusion": "存在实数 c>0，使对每个正实数误差都存在正自然数阈值，此后 D₃(n)/√n 与 c 的差的绝对值小于该误差。",
+          "correspondence": "升序枚举把原刊有限子集变成严格递增序列，反向取其像。D₃ 中 F₁={1} 的差异消失。计数上界从实数换为自然数由取整及平方根比值处理。",
+          "definitions": "印刷第 341 页定义 Fₖ 为最大自变量等于端点、至多 k 个不同正自变量的集合，Dₖ=Fₖ∖Fₖ₋₁。第 342 页按不超过上界的端点数计量。",
+          "hypotheses": "最大项条件写在 Fin j 的最后一项，j≥2 保证末项确实存在。所有自变量在自然数中为正，整数平方根可取绝对值。",
+          "reviewer": "site-review-TKrRvtBvcsMBScjRa1vykSNgyvTJ_2sNNrXGPz1i-h8",
+          "scope": "本候选只评第 346 页的三项渐近猜想。Bloom 374 的其他增长率、第 353 页 Fact 14 以及第 354 页六项正下密度作为边界定位。",
+          "source_statement": "ErGr76 印刷第 346 页 Three factors 末句，PDF 第 10 页。其数学式为 D₃(x)=(c+o(1))x^(1/2)。"
+        },
+        "dependencies": "静态比对 ErGr76、冻结双语原稿和 Target.lean。后续解答用 Yudin v1 §3.1–3.2 以及 Hartley–Olson 固定稿 §7.1–7.2。用固定 Lean 声明及其计数定义核实解答范围。",
+        "domains": "端点、项数、阶乘自变量与计数上界在自然数中，平方根见证可从整数改取自然数。归一计数、常数和误差在实数中。",
+        "evidence": {
+          "audit_sha256": "55660b468fe26771fc97e35917df54b10dfa88182c4c9172aba926534ed0af0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "331408d198e9cdb51d2ee7374f5e02838b5011df312f8876fbb182c0b8a6d43e"
+        },
+        "nonvacuity": "3!5!6!=720²，直接核对 b!6! 在 1≤b<6 时均非平方。更一般地，n=2b² 且 b≥2 时，2!·(n−1)!·n! 是平方且 n 非平方，Fact 2 排除两项。该族保证任何存在的极限都严格为正。",
+        "preparer": "site-publication-1931e15a15a4109fa99d5ce12e3bd92eec79d6a5",
+        "reviewer": "site-review-TKrRvtBvcsMBScjRa1vykSNgyvTJ_2sNNrXGPz1i-h8",
+        "source_sha256": "e664527d96f73eddf14f515f68e216d7b40e1a0c16750e41741ee7ca299ec454",
+        "target_digest": "0600b919518a4f513e7547cbb3e7ebab4c9cd119606de5c902932016d6d061e3"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "On products of factorials, printed p. 346, last sentence of Three factors. Definitions and prefix-count convention on pp. 341–342.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham proved a sublinear bound. Florian Luca, N. Saradha and T. N. Shorey sharpened the upper bound. Terence Tao obtained the exponent up to a vanishing error. Fedir Yudin and, separately, Jonathan S. Hartley and Matthew A. Olson give the asymptotic and an error term.",
+        "revision": "1931e15a15a4109fa99d5ce12e3bd92eec79d6a5",
+        "sha256": "e664527d96f73eddf14f515f68e216d7b40e1a0c16750e41741ee7ca299ec454"
+      },
+      "state": "ready",
+      "target_digest": "0600b919518a4f513e7547cbb3e7ebab4c9cd119606de5c902932016d6d061e3"
     }
   }
 }

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原刊第 342 页给出 D₁={1}。这个单项端点从来不属于 D₃。",
+      "clause": "arity",
+      "conclusion": "Lean 的合取项恰排除零项和一项，保留所有二项及以上的候选表示。",
+      "definitions": "原刊第 341 页的集合 A 按基数计项，每个元素对应一个阶乘自变量。",
+      "dependencies": "第 341 页 Fₖ 对基数给上界，固定稿先定义精确项数以便处理最少项。",
+      "hypotheses": "Lean 的 j 是自然数，冻结双语用整数项数并要求 j 至少为二。",
+      "nonvacuity": "二项和三项都有实际例子，例如端点 4 有二项表示，端点 6 恰需三项。",
+      "quantifiers": "每个端点 m 和候选项数 j 各自判定是否有表示，从至少两项开始。",
+      "scope_and_credit": "第 341–342 页的约定归 Erdős 与 Graham，Bloom 374 也从两项起定义最少项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "下界允许 1! 并排除 0!，严格递增排除用两个相等阶乘人为凑成平方。",
+      "clause": "positive-distinct",
+      "conclusion": "冻结稿递增序列与原刊有限子集双向对应，枚举顺序不改变阶乘乘积。",
+      "definitions": "第 341 页取 A⊆[1,m]，其各元素可唯一按严格递增次序排列。",
+      "dependencies": "Fin j 有恰好 j 个元素，严格递增自然数序列的像有恰好 j 个元素。",
+      "hypotheses": "Lean 的 StrictMono 保证互异，逐索引下界确保第一个自变量及其余各项为正。",
+      "nonvacuity": "端点 6 可取严格递增且正的自变量 3、5、6，满足表示的基本条件。",
+      "quantifiers": "每次表示存在一个从有限索引 Fin j 到自然数的映射，正性适用于每个索引。",
+      "scope_and_credit": "第 341 页的子集定义和第 342 页 Theorem 2 的严格比较都支撑这一对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数项数 j 至少为二使条件有实际实例，m=1 无法出现两个不同的正自变量。",
+      "clause": "maximum",
+      "conclusion": "按最后一个位置约束 a i=m 得到最大自变量恰为 m，逆向也成立。",
+      "definitions": "端点 m 是自变量的最大值。第 341 页明写 max A=m，且 A 包含在 [1,m]。",
+      "dependencies": "此处依赖 Fin j 的零起索引及其顺序。最后一个索引为 j−1。",
+      "hypotheses": "j≥2 保证最后一个位置存在，StrictMono 保证其值严格大于所有先前值。",
+      "nonvacuity": "三项表示 3!5!6! 的端点恰为 6，每种表示都有唯一的最大自变量。",
+      "quantifiers": "对每个索引 i 检验 i.val+1=j 条件，它唯一指向 Fin j 的最后一个位置。",
+      "scope_and_credit": "对应 Erdős–Graham 第 341 页 Products which are squares 及第 342 页对三项的排序。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自变量为正且阶乘为正，方程本身即排除零根造成额外可行端点。",
+      "clause": "integer-square",
+      "conclusion": "整数平方条件与自然数平方条件等价，Lean 对同一正乘积要求等于 y²。",
+      "definitions": "原刊 m(A) 是按 A 取出的阶乘的乘积，Lean 用 Finset.univ.prod 逐项乘。",
+      "dependencies": "用自然数与整数平方的相容性及乘积交换律，将升序列表与原刊子集相连。",
+      "hypotheses": "原刊允许整数根，取其绝对值就得到冻结稿和 Lean 使用的自然数根。",
+      "nonvacuity": "3!5!6!=518400=720²，给出一个可手算核对的有限乘积。",
+      "quantifiers": "每次表示可选择自己的非负整数平方根 y，乘积遍及全部 j 个索引。",
+      "scope_and_credit": "平方条件见第 341 页 Fₖ 定义，第 342 页 Theorem 2 的证明也使用三个阶乘。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有二项表示的端点即使另有三项也应剔除。例如 4!3! 与 4!3!1! 均为平方。",
+      "clause": "minimum-three",
+      "conclusion": "在 k=3 时只须恰有某个三项表示并排除任何二项表示，所得集合恰是 F₃∖F₂。",
+      "definitions": "原刊 Fₖ 收录至多 k 项可表示的端点，Dₖ 是嵌套集合的差 Fₖ∖Fₖ₋₁。",
+      "dependencies": "原刊第 342 页 Fact 2 也将所有有二项最少表示的端点识别为大于 1 的平方数。",
+      "hypotheses": "冻结定义从两项开始。原刊的 D₁=F₁={1}，而 k≥2 的严格正序列使 m≥2。",
+      "nonvacuity": "第 346 页给出 6∈D₃ 的具体乘积。直接核对 1≤b<6 时 b!6! 均非平方。",
+      "quantifiers": "固定 k 后，每个端点须存在一个恰含 k 项的表示，同时对每个较短允许长度都否定存在性。",
+      "scope_and_credit": "该条约束区分最少三项与三项表示存在性。后续完整解答均按最少三项计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 不入 D₃，m=n 若属于 D₃ 就计入。若 n=0 则区间为空，极限不取此点。",
+      "clause": "prefix",
+      "conclusion": "Lean 筛选所得的基数就是 Dₖ 在闭整数区间的前缀计数，端点有多种表示仍只计一次。",
+      "definitions": "第 342 页说明 S(n) 为 S 中不超过 n 的元素数，Lean 的 Icc 两端均包含。",
+      "dependencies": "如把论文的 x 理解为实数，整数端点计数等于在 floor(x) 的计数且根号比趋于一。",
+      "hypotheses": "冻结稿的 n 为正整数，Lean 的最终 N≥1 使极限中的每个 n 也为正。",
+      "nonvacuity": "以 n=6 为例，端点 6 已进入计数，端点 4 属二项类并从三项计数剔除。",
+      "quantifiers": "对每个自然数上界 n，逐一筛选 1≤m≤n 的端点，以基数计每个端点一次。",
+      "scope_and_credit": "前缀约定见第 342 页 Theorem 2 前一段，Bloom 374 也明确用 {1,…,n}。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "用 a=2 的族 n=2b²、b≥2，可见若归一计数收敛，其极限至少 1/√2。",
+      "clause": "positive-limit",
+      "conclusion": "双语与 Lean 均刻画归一计数收敛到固定正常数，证明或否证都可直接裁定原句。",
+      "definitions": "原刊第 346 页 Three factors 末句为 D₃(x)=(c+o(1))x^(1/2)，此处将小 o 写成极限。",
+      "dependencies": "原刊 Fact 2 用于确认 a=2 的非平方端点不属于 D₂。后续解答给出幂次更低的误差和正常数。",
+      "hypotheses": "阈值保证分母 sqrt(n)>0，除法在实数中执行。无外加的算术或解析假设。",
+      "nonvacuity": "每个正 δ 检查尾部全部自然数。原刊三项构造给出无限多个正计数点。",
+      "quantifiers": "先取同一个实数 c>0，再对任意实误差 δ>0 取自然数阈值 N≥1，约束所有 n≥N。",
+      "scope_and_credit": "这是第 346 页末句。第 342 页 Theorem 2 的 o(n)、第 346 页 Fact 6 的相对比较均是相关背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "331408d198e9cdb51d2ee7374f5e02838b5011df312f8876fbb182c0b8a6d43e",
+  "repository": "lean4human/L4H-20261215-000319-25C3-ErdosGrahamMinimumThreeFactorialsSquareRootAsymptotic",
+  "reviewer_operation": "site-review-TKrRvtBvcsMBScjRa1vykSNgyvTJ_2sNNrXGPz1i-h8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErGr76 第 346 页的 D₃(x)=(c+o(1))x^(1/2) 由第 341–342 页的集合差及闭区间计数确定。冻结稿与 Lean 的最少三项端点逐个相等，除以正的平方根得到等价的极限，原刊的 n=2b² 族确保任何有限极限为正。若原刊 x 取实数，令 n=⌊x⌋，计数相同且 √(n/x)→1，两种版本双向蕴含。该命题成立或否定均可裁定原刊此句。",
+  "source_digest": "e664527d96f73eddf14f515f68e216d7b40e1a0c16750e41741ee7ca299ec454",
+  "target_id": "proposition"
+}
