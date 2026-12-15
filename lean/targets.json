@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-000319-25C3-ErdosGrahamMinimumThreeFactorialsSquareRootAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0600b919518a4f513e7547cbb3e7ebab4c9cd119606de5c902932016d6d061e3",
+      "source": {
+        "revision": "d738eb761d6f23f031706260b81f6c7a3526e8f8",
+        "path": "README.md",
+        "sha256": "024ea51890ca014ad6fcbb33e3860d44515ab186872f57ba630ef2bd6db8e3f5",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "On products of factorials, printed p. 346, last sentence of Three factors. Definitions and prefix-count convention on pp. 341–342.",
+        "prior_credit": "Erdős and Graham proved a sublinear bound. Florian Luca, N. Saradha and T. N. Shorey sharpened the upper bound. Terence Tao obtained the exponent up to a vanishing error. Fedir Yudin and, separately, Jonathan S. Hartley and Matthew A. Olson give the asymptotic and an error term."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real constant $c>0$ such that $\\lim_{n\\to\\infty}D_3(n)/\\sqrt{n}=c$?",
+          "title": "Erdős and Graham’s square-root asymptotic conjecture for endpoints requiring three factorials",
+          "value": "The asymptotic fixes the leading scale of the first nontrivial factorial representation class beyond the squares. A formal proof must control all endpoint representations and count distinct endpoints."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $c>0$，使得 $\\lim_{n\\to\\infty}D_3(n)/\\sqrt{n}=c$？",
+          "title": "埃尔德什和格雷厄姆关于恰需三个阶乘的端点数的平方根渐近猜想",
+          "value": "该渐近式确定了完全平方数之后第一个非平凡阶乘表示类的主尺度。形式化证明需要控制所有端点表示，并对不同端点计数。"
+        }
+      }
+    }
+  }
 }
